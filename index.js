@@ -187,9 +187,9 @@ async function script(account) {
 
   const balance = await account.wallet.provider.getBalance(account.wallet.address);
   showMsg(`UOMI余额: ${ethers.formatEther(balance)} UOMI`, 1);
-  if(ethers.formatEther(balance)<1)
+  if(ethers.formatEther(balance)<0.001)
   {
-    showMsg(`UOMI余额小于1: ${ethers.formatEther(balance)} UOMI，跳过交互`,2);
+    showMsg(`UOMI余额小于0.001: ${ethers.formatEther(balance)} UOMI，跳过交互`,2);
     return
   }
     

@@ -42,8 +42,8 @@ async function getProxyInfo(account) {
 }
 async function transfer(wallet) {
     try {
-        // 随机金额 0.01-0.5
-        const rawAmount = Math.random() * (0.5 - 0.01) + 0.01;
+        // 随机金额 0.0001-0.0005
+        const rawAmount = Math.random() * (0.0005 - 0.0001) + 0.0001;
         const amount = parseFloat(rawAmount.toFixed(5));
         // 将金额转换为Wei
         const amountInWei = ethers.parseEther(amount.toString());
@@ -72,7 +72,7 @@ async function UOMIswapWUOMI(wallet) {
         const transaction = {
             from: wallet.address,
             to: WUOMI_ADDRESS,
-            value: ethers.parseEther('0.3'),
+            value: ethers.parseEther('0.0003'),
             data: '0xd0e30db0',
             gasLimit: null,
         };
@@ -90,7 +90,7 @@ async function WUOMIswapUOMI(wallet) {
     try {
         const WUOMI_ADDRESS = '0x5fca78e132df589c1c799f906dc867124a2567b2';
         const abiCoder = ethers.AbiCoder.defaultAbiCoder();
-        const amount = ethers.parseEther('0.1');
+        const amount = ethers.parseEther('0.0001');
         const encodedParams = abiCoder.encode(
             ['uint256'],
             [amount]
@@ -121,7 +121,7 @@ async function UOMIswapUSDC(wallet) {
 
         const deadline = Math.floor(Date.now() / 1000) + 600;
         const path = ethers.solidityPacked(['address', 'uint24', 'address'], [WUOMI_ADDRESS, 3000, USDC_ADDRESS]);
-        const amountWei = ethers.parseEther('0.1');
+        const amountWei = ethers.parseEther('0.0001');
         const inputs = [
             ethers.AbiCoder.defaultAbiCoder().encode(
                 ['address', 'uint256'],
@@ -202,8 +202,8 @@ async function AddLiquidity(wallet) {
         
         // 设置mint参数
         const fee = 3000; 
-        const amount0Desired = ethers.parseEther("0.05");
-        const amount1Desired = ethers.parseEther("0.02727");
+        const amount0Desired = ethers.parseEther("0.0001");
+        const amount1Desired = ethers.parseEther("0.00003316");
         const deadline = Math.floor(Date.now() / 1000) + 600;
         const tickLower = -887220; 
         const tickUpper = 887220;  
